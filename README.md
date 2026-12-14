@@ -25,3 +25,15 @@ The counter row itself, and locking it, belong to the module's own database.
 dotnet test
 dotnet pack src/ModularBlazor.Module.ERP.BuildingBlocks -c Release -o artifacts
 ```
+
+## Publishing
+
+A tag publishes that version to the GitHub Packages feed, `https://nuget.pkg.github.com/soft-square-net/index.json`:
+
+```powershell
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+A manual run of the Build workflow publishes a preview (`0.1.0-ci.<run>`). A module restores it like the platform's
+packages, with `<package pattern="ModularBlazor.Module.ERP.*" />` added to the feed's mapping in its `NuGet.Config`.
