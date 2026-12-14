@@ -16,7 +16,7 @@
     <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
 
     <PackageId>ModularBlazor.Module.ERP.BuildingBlocks</PackageId>
-    <Version>0.1.0</Version>
+    <VersionPrefix>0.1.0</VersionPrefix>
     <Authors>soft-square-net</Authors>
     <Description>Money, quantities, rounding, document numbers and posting messages for the ModularBlazor ERP modules.</Description>
     <RepositoryUrl>https://github.com/soft-square-net/ModularBlazor.Module.ERP.BuildingBlocks</RepositoryUrl>
