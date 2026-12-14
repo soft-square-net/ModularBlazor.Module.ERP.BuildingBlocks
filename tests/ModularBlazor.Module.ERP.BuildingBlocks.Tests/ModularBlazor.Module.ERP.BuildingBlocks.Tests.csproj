@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit.v3.mtp-off" Version="4.0.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" PrivateAssets="all" />
+    <PackageReference Include="Shouldly" Version="4.3.0" />
+    <ProjectReference Include="../../src/ModularBlazor.Module.ERP.BuildingBlocks/ModularBlazor.Module.ERP.BuildingBlocks.csproj" />
+    <Using Include="Shouldly" />
+    <Using Include="Xunit" />
+    <Using Include="ModularBlazor.Module.ERP.BuildingBlocks" />
+  </ItemGroup>
+</Project>

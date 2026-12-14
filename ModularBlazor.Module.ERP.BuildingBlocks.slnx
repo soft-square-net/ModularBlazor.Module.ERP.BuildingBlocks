@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ModularBlazor.Module.ERP.BuildingBlocks/ModularBlazor.Module.ERP.BuildingBlocks.csproj" />
+  <Project Path="tests/ModularBlazor.Module.ERP.BuildingBlocks.Tests/ModularBlazor.Module.ERP.BuildingBlocks.Tests.csproj" />
+</Solution>
