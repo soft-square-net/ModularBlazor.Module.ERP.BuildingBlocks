@@ -19,6 +19,8 @@ new DocumentNumberFormat("INV-{yyyy}-{n:6}").Format(42, new DateOnly(2026, 12, 1
 
 The counter row itself, and locking it, belong to the module's own database.
 
+0.2.0 names the company by its code (`CompanyCode`) instead of a number, in the posting records and `DocumentNumberKey`.
+
 ## Building
 
 ```powershell
@@ -31,9 +33,9 @@ dotnet pack src/ModularBlazor.Module.ERP.BuildingBlocks -c Release -o artifacts
 A tag publishes that version to the GitHub Packages feed, `https://nuget.pkg.github.com/soft-square-net/index.json`:
 
 ```powershell
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
-A manual run of the Build workflow publishes a preview (`0.1.0-ci.<run>`). A module restores it like the platform's
+A manual run of the Build workflow publishes a preview (`0.2.0-ci.<run>`). A module restores it like the platform's
 packages, with `<package pattern="ModularBlazor.Module.ERP.*" />` added to the feed's mapping in its `NuGet.Config`.

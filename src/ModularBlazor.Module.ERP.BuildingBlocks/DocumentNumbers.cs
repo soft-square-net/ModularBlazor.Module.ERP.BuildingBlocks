@@ -8,7 +8,7 @@ namespace ModularBlazor.Module.ERP.BuildingBlocks;
 /// locks it (or guards the last number with a concurrency token and retries), adds one and formats it. Drafts take no
 /// number, and database sequences are not used: they leave gaps when a transaction fails.
 /// </summary>
-public sealed record DocumentNumberKey(int CompanyId, string DocumentType, int Year);
+public sealed record DocumentNumberKey(string CompanyCode, string DocumentType, int Year);
 
 /// <summary>
 /// How a number looks: text with <c>{yyyy}</c>, <c>{yy}</c>, <c>{mm}</c> and exactly one <c>{n}</c>, which

@@ -38,15 +38,15 @@ public sealed record DocumentRef(string SourceModule, string DocumentType, strin
 public sealed record PostingLine(string Role, decimal Amount, string? CostCentre = null);
 
 /// <param name="Document">The document to book.</param>
-/// <param name="CompanyId">The company whose ledger.</param>
+/// <param name="CompanyCode">The code of the company whose ledger, as Master data has it.</param>
 /// <param name="Date">The accounting date.</param>
 /// <param name="Currency">ISO 4217 code of the amounts.</param>
-/// <param name="ExchangeRate">To the company's currency; 1 when they are the same.</param>
+/// <param name="ExchangeRate">To the company's currency; 1 when they are the same. Finance takes only the company's currency for now.</param>
 /// <param name="Lines">At least one.</param>
 /// <param name="Description">Shown on the entry.</param>
 public sealed record PostingRequested(
     DocumentRef Document,
-    int CompanyId,
+    string CompanyCode,
     DateOnly Date,
     string Currency,
     decimal ExchangeRate,
@@ -54,9 +54,9 @@ public sealed record PostingRequested(
     string? Description = null);
 
 /// <summary>Finance wrote the entry.</summary>
-public sealed record EntryPosted(DocumentRef Document, int CompanyId, string EntryNumber, DateOnly Date);
+public sealed record EntryPosted(DocumentRef Document, string CompanyCode, string EntryNumber, DateOnly Date);
 
 /// <summary>Finance refused: a closed period, a missing rule. The document shows it, with the reason.</summary>
 /// <param name="Code">Stable, for code and translation, e.g. "period-closed".</param>
 /// <param name="Reason">For people, in English.</param>
-public sealed record PostingRejected(DocumentRef Document, int CompanyId, string Code, string Reason);
+public sealed record PostingRejected(DocumentRef Document, string CompanyCode, string Code, string Reason);

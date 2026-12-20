@@ -110,7 +110,7 @@ public sealed class PostingTests
     [Fact]
     public void A_request_survives_json()
     {
-        var request = new PostingRequested(new("erp-inventory", "goods-received", "17", 2), 1, new(2026, 3, 9), "EGP", 1m,
+        var request = new PostingRequested(new("erp-inventory", "goods-received", "17", 2), "HQ", new(2026, 3, 9), "EGP", 1m,
             [new("stock", 1500.25m, "WH1")]);
 
         var back = JsonSerializer.Deserialize<PostingRequested>(JsonSerializer.Serialize(request, JsonSerializerOptions.Web), JsonSerializerOptions.Web)!;
@@ -118,6 +118,20 @@ public sealed class PostingTests
         back.Document.ShouldBe(request.Document);
         back.Date.ShouldBe(request.Date);
         back.Lines.ShouldBe(request.Lines);
+    }
+
+    /// <summary>Finance reads these names with its own copy of the records, so they are the contract.</summary>
+    [Fact]
+    public void The_json_names_are_the_ones_Finance_reads()
+    {
+        var request = new PostingRequested(new("erp-inventory", "goods-received", "17", 2), "HQ", new(2026, 3, 9), "EGP", 1m,
+            [new("stock", 5m)]);
+
+        var json = JsonSerializer.Serialize(request, JsonSerializerOptions.Web);
+
+        json.ShouldStartWith("""{"document":{"sourceModule":"erp-inventory","documentType":"goods-received","documentId":"17","version":2},"companyCode":"HQ","date":"2026-03-09","currency":"EGP",""");
+        json.ShouldContain("""{"role":"stock","amount":5,""");
+        JsonSerializer.Serialize(new EntryPosted(request.Document, "HQ", "JV-1", request.Date), JsonSerializerOptions.Web).ShouldContain("\"companyCode\":\"HQ\"");
     }
 
     [Fact]
